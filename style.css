@@ -1,0 +1,142 @@
+:root {
+  --bg-color: #f2f7f4;
+  --card-bg: #ffffff;
+  --sage-green: #4a7c59;      /* 메인 톤다운 그린 */
+  --mint-light: #d8ebd9;      /* 배경 라이트그린 */
+  --accent-green: #3a6346;    /* 호버용 딥그린 */
+  --text-main: #233127;
+  --text-sub: #5a6b5e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  padding: 20px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  width: 100%;
+  max-width: 350px;
+  padding: 32px 24px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(74, 124, 89, 0.12);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(74, 124, 89, 0.2);
+}
+
+.profile-img-container {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--mint-light), var(--sage-green));
+}
+
+.profile-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+}
+
+.name {
+  font-size: 1.5rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.bio {
+  font-size: 0.92rem;
+  color: var(--text-sub);
+  line-height: 1.5;
+  margin-bottom: 22px;
+  word-break: keep-all;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.social-links a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--mint-light);
+  color: var(--sage-green);
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.social-links a:hover {
+  background-color: var(--sage-green);
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--sage-green);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--accent-green);
+}
+
+.btn.following {
+  background-color: var(--mint-light);
+  color: var(--text-main);
+}
+
+/* 모바일 전용 미디어 쿼리 */
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  .profile-img-container {
+    width: 105px;
+    height: 105px;
+  }
+
+  .name {
+    font-size: 1.35rem;
+  }
+
+  .bio {
+    font-size: 0.88rem;
+  }
+}
