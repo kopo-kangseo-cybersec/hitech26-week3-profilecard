@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const followBtn = document.getElementById('follow-btn');
   let isFollowing = false;
 
-  // 팔로우 버튼 클릭 시 토글 기능
+  // 팔로우 버튼 토글
   followBtn.addEventListener('click', () => {
     isFollowing = !isFollowing;
 
