@@ -3,41 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>개인 프로필 카드</title>
-    <!-- 폰트어썸 (SNS 아이콘용) -->
+    <title>COLUMBIA LOOKBOOK PAGE</title>
+    <!-- FontAwesome 무료 CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="profile-card">
-        <!-- 프로필 사진 영역 -->
-        <div class="profile-image-container">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400" alt="프로필 사진" class="profile-img">
-        </div>
+    <div class="phone-frame">
+        <div class="profile-card card-extended">
+            <!-- 상단 헤더 아이콘 -->
+            <div class="header-icons">
+                <button class="icon-btn" aria-label="Share"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
+                <button class="icon-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+            </div>
 
-        <!-- 이름 및 소개 영역 -->
-        <div class="profile-info">
-            <h1 class="profile-name">김민아 <span id="greeting" class="greeting">✨</span></h1>
-            <p class="profile-role">Frontend Developer</p>
-            <p class="profile-bio">사용자 경험을 중요하게 생각하는 프론트엔드 개발자입니다. 코드로 가치를 만드는 것에 열정이 있습니다.</p>
-        </div>
+            <!-- 사람 이미지 영역 -->
+            <div class="profile-image-container hero-image">
+                <img src="1121.jpg" alt="Fashion Model" class="hero-img">
+            </div>
 
-        <!-- SNS 아이콘 3개 (GitHub, YouTube, Instagram) -->
-        <div class="social-links">
-            <a href="https://github.com" target="_blank" class="social-btn github" aria-label="GitHub">
-                <i class="fab fa-github"></i>
-            </a>
-            <a href="https://youtube.com" target="_blank" class="social-btn youtube" aria-label="YouTube">
-                <i class="fab fa-youtube"></i>
-            </a>
-            <a href="https://instagram.com" target="_blank" class="social-btn instagram" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-            </a>
-        </div>
+            <!-- 타이틀 영역 -->
+            <div class="profile-info">
+    <h1 class="profile-name">김현아 (Hyunah KIM)</h1> <!-- 본인 이름 -->
+    <p class="profile-role">Cybersecurity Expert</p> <!-- 소속이나 한 줄 소개 -->
+</div>
 
-        <!-- 인터랙션 버튼 -->
-        <div class="action-container">
-            <button id="contact-btn" class="contact-btn">연락하기</button>
+            <!-- SNS 아이콘 (GitHub, YouTube, Instagram 3개로 변경) -->
+            <div class="social-links">
+                <a href="https://github.com" target="_blank" class="social-btn github" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://youtube.com" target="_blank" class="social-btn youtube" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="social-btn instagram" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+
+            <!-- 하단 버튼 -->
+            <div class="action-container">
+                <button id="explore-btn" class="explore-btn">Explore Collection</button>
+            </div>
         </div>
     </div>
 
