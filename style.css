@@ -1,12 +1,43 @@
+/* 전역 변수 설정 (라이트모드 기본값) */
+:root {
+    --bg-gradient: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+    --card-bg-gradient: linear-gradient(145deg, #ffffff, #f8fafc);
+    --frame-border: #fef08a;
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --icon-bg: rgba(240, 240, 240, 0.9);
+    --icon-color: #111111;
+    --social-bg: #f8fafc;
+    --btn-bg: #111111;
+    --btn-color: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.12);
+}
+
+/* 다크모드 클래스가 적용되었을 때의 변수 값 변경 */
+body.dark-mode {
+    --bg-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    --card-bg-gradient: linear-gradient(145deg, #1e293b, #0f172a);
+    --frame-border: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --icon-bg: rgba(51, 65, 85, 0.9);
+    --icon-color: #f8fafc;
+    --social-bg: #1e293b;
+    --btn-bg: #f8fafc;
+    --btn-color: #0f172a;
+    --shadow: rgba(0, 0, 0, 0.4);
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: 'Roboto', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body {
-    background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+    background: var(--bg-gradient);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -15,14 +46,15 @@ body {
 }
 
 .phone-frame {
-    background-color: #ffffff;
+    /* 카드 배경 그라데이션 적용 */
+    background: var(--card-bg-gradient);
     width: 100%;
     max-width: 380px;
     border-radius: 44px;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 25px 50px var(--shadow);
     padding: 15px;
     overflow: hidden;
-    border: 2px solid #eaeaea;
+    border: 2px solid var(--frame-border);
 }
 
 .profile-card {
@@ -35,7 +67,6 @@ body {
     justify-content: space-between;
 }
 
-/* 길쭉한 카드 비율 */
 .card-extended {
     min-height: 700px;
 }
@@ -48,7 +79,7 @@ body {
 }
 
 .icon-btn {
-    background-color: rgba(240, 240, 240, 0.9);
+    background-color: var(--icon-bg);
     border: none;
     width: 44px;
     height: 44px;
@@ -56,26 +87,25 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #111;
+    color: var(--icon-color);
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-    transition: background 0.2s, transform 0.1s;
+    transition: transform 0.1s;
     font-size: 1.2rem;
 }
 
 .icon-btn:hover {
-    background-color: #ffffff;
     transform: scale(1.05);
 }
 
-/* 사람 이미지 스타일 */
+/* 확대된 프로필 사람 이미지 영역 (210px) */
 .hero-image {
     width: 210px;
     height: 210px;
-    margin: 0 auto 20px auto;
+    margin: 0 auto 25px auto;
     border-radius: 50%;
-    border: 6px solid #ffffff;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    border: 6px solid var(--frame-border);
+    box-shadow: 0 15px 30px var(--shadow);
     overflow: hidden;
 }
 
@@ -85,32 +115,29 @@ body {
     object-fit: cover;
 }
 
-
-
 .profile-info {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .profile-name {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     font-weight: 700;
-    color: #111;
+    color: var(--text-primary);
     margin-bottom: 8px;
     letter-spacing: 0.5px;
 }
 
 .profile-role {
-    font-size: 0.9rem;
-    color: #555;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
     font-weight: 300;
 }
 
-/* 3개의 SNS 아이콘 레이아웃 */
 .social-links {
     display: flex;
     justify-content: center;
-    gap: 30px;
-    margin-bottom: 40px;
+    gap: 25px;
+    margin-bottom: 35px;
 }
 
 .social-btn {
@@ -119,42 +146,39 @@ body {
     align-items: center;
     width: 42px;
     height: 42px;
-    background-color: #f8fafc;
+    background-color: var(--social-bg);
     border-radius: 50%;
-    color: #333;
+    color: var(--text-primary);
     font-size: 1.4rem;
     text-decoration: none;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-    transition: all 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
 .social-btn:hover {
     transform: translateY(-3px);
-    background-color: #ffffff;
 }
 
-/* 개별 브랜드 아이콘 호버 색상 */
-.social-btn.github:hover { color: #24292e; box-shadow: 0 6px 15px rgba(36, 41, 46, 0.2); }
-.social-btn.youtube:hover { color: #ff0000; box-shadow: 0 6px 15px rgba(255, 0, 0, 0.2); }
-.social-btn.instagram:hover { color: #e1306c; box-shadow: 0 6px 15px rgba(225, 48, 108, 0.2); }
+.social-btn.github:hover { color: #24292e; }
+.social-btn.youtube:hover { color: #ff0000; }
+.social-btn.instagram:hover { color: #e1306c; }
 
 .explore-btn {
     width: 90%;
-    background-color: #111111;
-    color: #ffffff;
+    background-color: var(--btn-bg);
+    color: var(--btn-color);
     border: none;
     padding: 16px 20px;
     font-size: 1rem;
     font-weight: 500;
     border-radius: 35px;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 8px 20px var(--shadow);
+    transition: transform 0.1s;
     margin-bottom: 10px;
 }
 
 .explore-btn:hover {
-    background-color: #333333;
     transform: translateY(-2px);
 }
 

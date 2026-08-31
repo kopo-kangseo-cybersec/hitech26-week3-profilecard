@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COLUMBIA LOOKBOOK PAGE</title>
-    <!-- FontAwesome 무료 CDN -->
+    <title>프로필 카드</title>
+    <!-- FontAwesome 무료 CDN (SNS 아이콘 및 다크모드 아이콘용) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -12,24 +12,26 @@
 <body>
     <div class="phone-frame">
         <div class="profile-card card-extended">
-            <!-- 상단 헤더 아이콘 -->
+            <!-- 상단 헤더 아이콘 (공유 버튼 및 다크모드 전환 버튼) -->
             <div class="header-icons">
                 <button class="icon-btn" aria-label="Share"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
-                <button class="icon-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon" id="theme-icon"></i>
+                </button>
             </div>
 
-            <!-- 사람 이미지 영역 -->
+            <!-- 확대된 프로필 사람 이미지 영역 (1121.jpg 적용) -->
             <div class="profile-image-container hero-image">
-                <img src="1121.jpg" alt="Fashion Model" class="hero-img">
+                <img src="1121.jpg" alt="프로필 사진" class="hero-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop'">
             </div>
 
-            <!-- 타이틀 영역 -->
+            <!-- 본인 이름 및 소개 영역 -->
             <div class="profile-info">
-    <h1 class="profile-name">김현아 (Hyunah KIM)</h1> <!-- 본인 이름 -->
-    <p class="profile-role">Cybersecurity Expert</p> <!-- 소속이나 한 줄 소개 -->
-</div>
+                <h1 class="profile-name">김현아</h1>
+                <p class="profile-role">Cybersecurity Expert</p>
+            </div>
 
-            <!-- SNS 아이콘 (GitHub, YouTube, Instagram 3개로 변경) -->
+            <!-- GitHub, YouTube, Instagram SNS 아이콘 3개 -->
             <div class="social-links">
                 <a href="https://github.com" target="_blank" class="social-btn github" aria-label="GitHub">
                     <i class="fa-brands fa-github"></i>
