@@ -5,13 +5,62 @@
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
 }
 
+/* 라이트 모드 (기본 세이지 그린 그라데이션 테마) */
+:root {
+  --bg-gradient: linear-gradient(135deg, #eaebe6 0%, #d8dcd6 50%, #c8ceb9 100%);
+  --card-bg: #f7f7f5;
+  --card-border: #d8dcd6;
+  --text-primary: #3b4439;
+  --text-secondary: #6a7368;
+  --img-border: #8a9a86;
+  --divider-color: #d8dcd6;
+  --btn-bg: #ffffff;
+  --btn-border: #c8ceb9;
+  --btn-text: #3b4439;
+  --btn-strong-text: #2e352c;
+  --btn-hover-bg: #8a9a86;
+  --btn-hover-text: #ffffff;
+  --social-bg: #8a9a86;
+  --social-color: #ffffff;
+  --social-hover: #72826e;
+  --action-btn-bg: #8a9a86;
+  --action-btn-text: #ffffff;
+  --action-btn-hover: #72826e;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* 다크 모드 변수 정의 */
+body.dark-mode {
+  --bg-gradient: linear-gradient(135deg, #111827 0%, #1f2937 50%, #0f172a 100%);
+  --card-bg: #1e293b;
+  --card-border: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --img-border: #8a9a86;
+  --divider-color: #334155;
+  --btn-bg: #0f172a;
+  --btn-border: #334155;
+  --btn-text: #e2e8f0;
+  --btn-strong-text: #ffffff;
+  --btn-hover-bg: #8a9a86;
+  --btn-hover-text: #ffffff;
+  --social-bg: #334155;
+  --social-color: #f8fafc;
+  --social-hover: #8a9a86;
+  --action-btn-bg: #8a9a86;
+  --action-btn-text: #ffffff;
+  --action-btn-hover: #72826e;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
 body {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #eaebe6; /* 은은한 쿨 세이지 배경 */
+  background: var(--bg-gradient);
   padding: 20px 10px;
+  transition: background 0.3s ease;
 }
 
 .card-container {
@@ -20,12 +69,37 @@ body {
 }
 
 .profile-card {
-  background-color: #f7f7f5;
-  border: 1px solid #d8dcd6;
+  position: relative;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 24px;
-  padding: 30px 20px;
+  padding: 35px 20px 30px;
   text-align: center;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+/* 우측 상단 다크모드 토글 버튼 */
+.theme-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background-color: var(--btn-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
 }
 
 /* 프로필 이미지 */
@@ -35,7 +109,7 @@ body {
   margin: 0 auto 15px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid #8a9a86;
+  border: 3px solid var(--img-border);
   background-color: #eee;
 }
 
@@ -48,25 +122,28 @@ body {
 
 .name {
   font-size: 1.35rem;
-  color: #3b4439;
+  color: var(--text-primary);
   margin-bottom: 6px;
+  transition: color 0.3s ease;
 }
 
 .bio {
   font-size: 0.9rem;
-  color: #6a7368;
+  color: var(--text-secondary);
   line-height: 1.4;
   margin-bottom: 15px;
   word-break: keep-all;
+  transition: color 0.3s ease;
 }
 
 /* 구분선 */
 .divider {
   border: none;
   height: 1px;
-  background-color: #d8dcd6;
+  background-color: var(--divider-color);
   margin: 18px 0;
   opacity: 0.8;
+  transition: background-color 0.3s ease;
 }
 
 /* 링크 버튼 목록 */
@@ -83,26 +160,26 @@ body {
   gap: 10px;
   width: 100%;
   padding: 14px 16px;
-  background-color: #ffffff;
-  border: 1px solid #c8ceb9;
+  background-color: var(--btn-bg);
+  border: 1px solid var(--btn-border);
   border-radius: 14px;
   text-decoration: none;
-  color: #3b4439;
+  color: var(--btn-text);
   font-size: 0.95rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   transition: all 0.2s ease;
 }
 
 .link-btn:hover {
-  background-color: #8a9a86;
-  color: #ffffff;
-  border-color: #8a9a86;
+  background-color: var(--btn-hover-bg);
+  color: var(--btn-hover-text);
+  border-color: var(--btn-hover-bg);
   transform: translateY(-2px);
   box-shadow: 0 5px 12px rgba(138, 154, 134, 0.25);
 }
 
 .link-btn:hover .btn-text strong {
-  color: #ffffff;
+  color: var(--btn-hover-text);
 }
 
 .link-btn:active {
@@ -114,7 +191,7 @@ body {
 }
 
 .btn-text strong {
-  color: #2e352c;
+  color: var(--btn-strong-text);
   transition: color 0.2s ease;
 }
 
@@ -133,15 +210,15 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #8a9a86;
-  color: #ffffff;
+  background-color: var(--social-bg);
+  color: var(--social-color);
   font-size: 1.2rem;
   text-decoration: none;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .social-links a:hover {
-  background-color: #72826e;
+  background-color: var(--social-hover);
   transform: scale(1.1);
 }
 
@@ -151,8 +228,8 @@ body {
   padding: 12px 0;
   border: none;
   border-radius: 25px;
-  background-color: #8a9a86;
-  color: #ffffff;
+  background-color: var(--action-btn-bg);
+  color: var(--action-btn-text);
   font-weight: bold;
   font-size: 0.95rem;
   cursor: pointer;
@@ -160,18 +237,18 @@ body {
 }
 
 .btn:hover {
-  background-color: #72826e;
+  background-color: var(--action-btn-hover);
 }
 
 .btn.following {
-  background-color: #e0e0e0;
-  color: #616161;
+  background-color: #64748b;
+  color: #ffffff;
 }
 
 /* 모바일 대응 미디어 쿼리 */
 @media (max-width: 360px) {
   .profile-card {
-    padding: 20px 15px;
+    padding: 25px 15px 20px;
   }
   
   .link-btn {
