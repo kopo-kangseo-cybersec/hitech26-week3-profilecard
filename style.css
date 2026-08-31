@@ -7,12 +7,40 @@
 
 body {
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-  background-color: #f8fafc;
+  /* 파스텔톤 라이트 그라데이션 배경 */
+  background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   padding: 20px;
+  position: relative;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* 우측 상단 다크모드 토글 버튼 */
+.theme-toggle-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.08);
 }
 
 /* 카드 컨테이너 */
@@ -23,6 +51,7 @@ body {
   border-radius: 24px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
   overflow: hidden;
+  transition: background-color 0.3s ease;
 }
 
 /* 상단 배경 배너 */
@@ -51,6 +80,7 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   overflow: hidden;
   background-color: #ffffff;
+  transition: border-color 0.3s ease;
 }
 
 .profile-avatar img {
@@ -66,6 +96,7 @@ body {
   font-weight: 700;
   color: #0f172a;
   margin-bottom: 8px;
+  transition: color 0.3s ease;
 }
 
 .profile-bio {
@@ -74,6 +105,7 @@ body {
   line-height: 1.5;
   margin-bottom: 20px;
   word-break: keep-all;
+  transition: color 0.3s ease;
 }
 
 /* SNS 및 채용 플랫폼 아이콘 링크 */
@@ -137,6 +169,7 @@ body {
   font-size: 0.88rem;
   font-weight: 600;
   color: #475569;
+  transition: color 0.3s ease;
 }
 
 .divider {
@@ -148,6 +181,7 @@ body {
   font-size: 0.92rem;
   font-weight: 700;
   color: #0f172a;
+  transition: color 0.3s ease;
 }
 
 /* 액션 버튼 (팔로우/좋아요) */
@@ -186,8 +220,67 @@ body {
   background-color: #fde047;
 }
 
-/* 팔로우 활성화 상태 토글용 클래스 */
 .btn-following {
   background-color: #94a3b8;
   color: #ffffff;
+}
+
+/* ===================================================
+   다크모드 (Dark Mode) 테마 스타일
+=================================================== */
+body.dark-mode {
+  /* 어두운 그라데이션 배경 */
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  color: #f8fafc;
+}
+
+body.dark-mode .theme-toggle-btn {
+  background-color: #334155;
+  color: #fde047;
+}
+
+body.dark-mode .card-container {
+  background-color: #1e293b;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .profile-avatar {
+  border-color: #1e293b;
+  background-color: #1e293b;
+}
+
+body.dark-mode .profile-name {
+  color: #f8fafc;
+}
+
+body.dark-mode .profile-bio {
+  color: #cbd5e1;
+}
+
+body.dark-mode .social-btn {
+  background-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark-mode .social-btn:hover {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+body.dark-mode .link-btn {
+  background-color: #334155;
+  border-color: #475569;
+}
+
+body.dark-mode .link-btn:hover {
+  border-color: #64748b;
+  background-color: #3e4c5e;
+}
+
+body.dark-mode .link-category {
+  color: #94a3b8;
+}
+
+body.dark-mode .link-title {
+  color: #f8fafc;
 }

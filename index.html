@@ -11,6 +11,11 @@
 </head>
 <body>
 
+  <!-- 다크모드 / 라이트모드 토글 버튼 -->
+  <button id="themeToggle" class="theme-toggle-btn" aria-label="테마 전환">
+    <i class="fa-solid fa-moon"></i>
+  </button>
+
   <main class="card-container">
     <!-- 상단 배경 배너 -->
     <div class="card-banner"></div>
@@ -25,37 +30,40 @@
       <h1 class="profile-name">권슬기</h1>
       <p class="profile-bio">호기심이 많은 보안 엔지니어입니다. 새로운 기술을 배우는 것을 좋아합니다! 🚀</p>
 
-      <!-- SNS 및 채용 플랫폼 아이콘 링크 -->
+      <!-- SNS 및 외부 플랫폼 아이콘 링크 -->
       <div class="social-links">
         <a href="https://github.com" target="_blank" aria-label="GitHub" class="social-btn github" title="GitHub">
           <i class="fa-brands fa-github"></i>
         </a>
-        <a href="https://www.saramin.co.kr" target="_blank" aria-label="사람인" class="social-btn saramin" title="사람인">
-          <i class="fa-solid fa-id-card"></i>
+        <!-- 노션 아이콘 (문서 모양) -->
+        <a href="https://app.notion.com/p/3c0fa96b74e780b39b28cbf1f7234857?source=copy_link" target="_blank" aria-label="Notion" class="social-btn notion" title="노션">
+          <i class="fa-solid fa-file-lines"></i>
         </a>
-        <a href="https://www.jobkorea.co.kr" target="_blank" aria-label="잡코리아" class="social-btn jobkorea" title="잡코리아">
-          <i class="fa-solid fa-building"></i>
+        <!-- 이메일 아이콘 -->
+        <a href="mailto:example@email.com" aria-label="Email" class="social-btn email" title="이메일 문의">
+          <i class="fa-solid fa-envelope"></i>
         </a>
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="social-btn instagram" title="Instagram">
+        <a href="https://instagram.com/slgooou.png" target="_blank" aria-label="Instagram" class="social-btn instagram" title="Instagram">
           <i class="fa-brands fa-instagram"></i>
         </a>
       </div>
 
       <!-- 링크 버튼 목록 영역 -->
       <div class="link-buttons">
-        <a href="https://blog.naver.com" target="_blank" class="link-btn">
+        <!-- 노션 이력서 버튼 -->
+        <a href="https://app.notion.com/p/3c8fa96b74e78084a98ff9bd644be269?source=copy_link" target="_blank" class="link-btn">
+          <span class="link-category">📄 resume</span>
+          <span class="divider">|</span>
+          <span class="link-title">노션</span>
+        </a>
+
+        <a href="https://velog.io/@hkh1213/HTTP%EC%99%80-HTTPS" target="_blank" class="link-btn">
           <span class="link-category">📝 blog</span>
           <span class="divider">|</span>
           <span class="link-title">기술 블로그</span>
         </a>
 
-        <a href="https://github.com" target="_blank" class="link-btn">
-          <span class="link-category">💻 portfolio</span>
-          <span class="divider">|</span>
-          <span class="link-title">포트폴리오</span>
-        </a>
-
-        <a href="https://open.kakao.com" target="_blank" class="link-btn">
+        <a href="https://open.kakao.com/o/syrFApLi" target="_blank" class="link-btn">
           <span class="link-category">💬 kakao</span>
           <span class="divider">|</span>
           <span class="link-title">1:1 오픈채팅</span>
