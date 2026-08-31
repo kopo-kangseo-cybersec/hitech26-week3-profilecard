@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프로필 카드</title>
+  <!-- Font Awesome SNS 아이콘 폰트 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="card-container">
+    <!-- 상단 노란색/파란색 배경 배너 -->
+    <div class="card-banner"></div>
+
+    <div class="card-body">
+      <!-- 원형 프로필 이미지 -->
+      <div class="profile-avatar">
+        <img src="https://picsum.photos/200" alt="프로필 사진">
+      </div>
+
+      <!-- 프로필 정보 -->
+      <h1 class="profile-name">홍길동</h1>
+      <p class="profile-bio">호기심이 많은 프론트엔드 개발자입니다. 새로운 기술을 배우는 것을 좋아합니다! 🚀</p>
+
+      <!-- SNS 아이콘 링크 (GitHub, LinkedIn, Instagram) -->
+      <div class="social-links">
+        <a href="https://github.com" target="_blank" aria-label="GitHub" class="social-btn github">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" class="social-btn linkedin">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="social-btn instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+
+      <!-- 인터랙션 버튼 -->
+      <div class="action-buttons">
+        <button id="followBtn" class="btn btn-blue">팔로우</button>
+        <button id="likeBtn" class="btn btn-yellow">
+          ❤️ <span id="likeCount">0</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
