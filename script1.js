@@ -1,18 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 플레이스홀더 이미지 대신 사용할 기본 아바타 (SVG 데이터)
-    const profileImg = document.getElementById('profile-img');
-    
-    // 이미지를 로드하지 못했을 때 사용할 예비 프로필
-    profileImg.onerror = () => {
-        profileImg.src = 'https://ui-avatars.com/api/?name=Hong+Gildong&background=2563eb&color=fff&size=150';
-    };
+    // 팔로우 버튼 클릭 토글 이벤트
+    const followBtn = document.querySelector('.follow-btn');
+    let isFollowing = false;
 
-    // SNS 버튼 인터랙션 (콘솔 로그 및 클릭 효과)
-    const socialBtns = document.querySelectorAll('.social-btn');
-    socialBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const platform = btn.getAttribute('aria-label');
-            console.log(`${platform} 버튼이 클릭되었습니다.`);
+    if (followBtn) {
+        followBtn.addEventListener('click', () => {
+            isFollowing = !isFollowing;
+            if (isFollowing) {
+                followBtn.textContent = 'Following';
+                followBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.3)';
+                followBtn.style.color = '#ffffff';
+            } else {
+                followBtn.textContent = 'Follow +';
+                followBtn.style.backgroundColor = '#ffffff';
+                followBtn.style.color = '#111111';
+            }
+        });
+    }
+
+    // 링크 클릭 로그 예시
+    const linkItems = document.querySelectorAll('.link-item');
+    linkItems.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const title = link.querySelector('.link-title').textContent;
+            console.log(`링크 이동: ${title}`);
         });
     });
 });
