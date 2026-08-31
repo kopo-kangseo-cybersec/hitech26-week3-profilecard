@@ -1,13 +1,39 @@
-/* 딥그린 테마 컬러 변수 */
+/* 딥그린 테마 컬러 및 다크모드 변수 설정[cite: 3] */
 :root {
     --primary-deep-green: #1b4d3e;
     --accent-green: #2d6a4f;
-    --light-bg: #f4f7f5;
-    --card-bg: #ffffff;
+    --light-bg: linear-gradient(135deg, #f4f7f5 0%, #d8e2dc 100%);
+    --card-bg: linear-gradient(145deg, #ffffff, #f0f4f1);
     --item-bg: #f8f9fa;
     --item-hover-bg: #eef2ed;
+    --item-border: #e2e8f0;
     --text-main: #2c3e50;
     --text-sub: #6c757d;
+    --social-bg: #f4f7f5;
+    --social-hover-color: #ffffff;
+    --divider-color: #eee;
+    --btn-bg: #ffffff;
+    --btn-color: #1b4d3e;
+    --card-shadow: 0 12px 35px rgba(27, 77, 62, 0.12);
+}
+
+/* 다크모드 적용 클래스 */
+body.dark-mode {
+    --primary-deep-green: #52b788;
+    --accent-green: #74c69d;
+    --light-bg: linear-gradient(135deg, #121815 0%, #1b2622 100%);
+    --card-bg: linear-gradient(145deg, #1b2420, #161e1a);
+    --item-bg: #222d28;
+    --item-hover-bg: #2a3832;
+    --item-border: #2f3e37;
+    --text-main: #f1f5f9;
+    --text-sub: #94a3b8;
+    --social-bg: #222d28;
+    --social-hover-color: #121815;
+    --divider-color: #2f3e37;
+    --btn-bg: #222d28;
+    --btn-color: #74c69d;
+    --card-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -15,27 +41,57 @@
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 body {
-    background-color: var(--light-bg);
+    background: var(--light-bg);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     padding: 20px;
+    position: relative;
 }
 
-/* 프로필 카드 컨테이너 */
+/* 우측 상단 다크모드 전환 버튼 */
+.theme-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: var(--btn-bg);
+    color: var(--btn-color);
+    border: 1px solid var(--item-border);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    outline: none;
+}
+
+.theme-btn:hover {
+    transform: scale(1.08);
+}
+
+/* 프로필 카드 컨테이너 (그라데이션 배경 적용) */
 .profile-card {
-    background-color: var(--card-bg);
+    background: var(--card-bg);
     width: 100%;
     max-width: 420px;
     border-radius: 24px;
-    box-shadow: 0 12px 35px rgba(27, 77, 62, 0.12);
+    box-shadow: var(--card-shadow);
     padding: 35px 25px;
     text-align: center;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-4px);
 }
 
 /* 상단 프로필 영역 */
@@ -84,7 +140,7 @@ body {
     align-items: center;
     justify-content: space-between;
     background-color: var(--item-bg);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--item-border);
     border-radius: 14px;
     padding: 14px 18px;
     text-decoration: none;
@@ -130,7 +186,7 @@ body {
     display: flex;
     justify-content: center;
     gap: 15px;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--divider-color);
     padding-top: 20px;
 }
 
@@ -140,7 +196,7 @@ body {
     align-items: center;
     width: 38px;
     height: 38px;
-    background-color: var(--light-bg);
+    background-color: var(--social-bg);
     color: var(--primary-deep-green);
     border-radius: 50%;
     font-size: 1rem;
@@ -150,7 +206,7 @@ body {
 
 .social-links a:hover {
     background-color: var(--primary-deep-green);
-    color: #ffffff;
+    color: var(--social-hover-color);
     transform: translateY(-2px);
 }
 
@@ -163,5 +219,13 @@ body {
     .link-item {
         padding: 12px 15px;
         font-size: 0.9rem;
+    }
+    
+    .theme-btn {
+        top: 15px;
+        right: 15px;
+        width: 38px;
+        height: 38px;
+        font-size: 0.95rem;
     }
 }
