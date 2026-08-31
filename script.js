@@ -16,10 +16,4 @@ document.addEventListener('DOMContentLoaded', () => {
             themeIcon.classList.add('fa-moon');
         }
     });
-
-    // 하단 버튼 인터랙션
-    const exploreBtn = document.getElementById('explore-btn');
-    exploreBtn.addEventListener('click', () => {
-        alert('컬렉션 페이지로 이동합니다!');
-    });
 });
