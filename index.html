@@ -3,21 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>개인 프로필 카드</title>
+    <title>링크 프로필 카드</title>
     <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome 아이콘 CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <div class="profile-card">
-        <div class="profile-img-container">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="프로필 사진" class="profile-img">
+        <!-- 상단 프로필 영역 -->
+        <div class="profile-header">
+            <div class="profile-img-container">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="프로필 사진" class="profile-img">
+            </div>
+            <h1 class="profile-name">김개발</h1>
+            <p class="profile-bio">프론트엔드 개발자 & 크리에이터입니다.</p>
         </div>
 
-        <h1 class="profile-name">김개발</h1>
-        <p class="profile-bio">프론트엔드 개발자를 꿈꾸는 크리에이터입니다. 깔끔하고 사용자 친화적인 웹을 만듭니다.</p>
+        <!-- 링크 버튼 목록 영역 (Linktree 스타일) -->
+        <div class="link-list">
+            <a href="https://github.com" target="_blank" class="link-item">
+                <div class="link-icon"><i class="fab fa-github"></i></div>
+                <div class="link-text">GitHub 저장소</div>
+                <div class="link-arrow"><i class="fas fa-chevron-right"></i></div>
+            </a>
 
-        <button id="contact-btn" class="contact-btn">연락하기</button>
+            <a href="https://velog.io" target="_blank" class="link-item">
+                <div class="link-icon"><i class="fas fa-blog"></i></div>
+                <div class="link-text">기술 블로그 (Velog)</div>
+                <div class="link-arrow"><i class="fas fa-chevron-right"></i></div>
+            </a>
 
+            <a href="https://portfolio.com" target="_blank" class="link-item">
+                <div class="link-icon"><i class="fas fa-laptop-code"></i></div>
+                <div class="link-text">포트폴리오 웹사이트</div>
+                <div class="link-arrow"><i class="fas fa-chevron-right"></i></div>
+            </a>
+        </div>
+
+        <!-- 하단 SNS 아이콘 3개 -->
         <div class="social-links">
             <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
             <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>

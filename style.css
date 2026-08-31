@@ -1,9 +1,12 @@
-/* 딥그린 테마 색상 변수 정의 */
+/* 딥그린 테마 컬러 변수 */
 :root {
     --primary-deep-green: #1b4d3e;
     --accent-green: #2d6a4f;
     --light-bg: #f4f7f5;
     --card-bg: #ffffff;
+    --item-bg: #f8f9fa;
+    --item-hover-bg: #eef2ed;
+    --text-main: #2c3e50;
     --text-sub: #6c757d;
 }
 
@@ -27,28 +30,27 @@ body {
 .profile-card {
     background-color: var(--card-bg);
     width: 100%;
-    max-width: 380px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(27, 77, 62, 0.12);
-    padding: 40px 30px;
+    max-width: 420px;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(27, 77, 62, 0.12);
+    padding: 35px 25px;
     text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
-.profile-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(27, 77, 62, 0.2);
+/* 상단 프로필 영역 */
+.profile-header {
+    margin-bottom: 25px;
 }
 
-/* 원형 프로필 사진 */
 .profile-img-container {
-    width: 130px;
-    height: 130px;
-    margin: 0 auto 20px auto;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 15px auto;
     border-radius: 50%;
     overflow: hidden;
-    border: 4px solid var(--primary-deep-green);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: 3px solid var(--primary-deep-green);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
 .profile-img {
@@ -57,61 +59,91 @@ body {
     object-fit: cover;
 }
 
-/* 텍스트 스타일 */
 .profile-name {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     color: var(--primary-deep-green);
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     font-weight: 700;
 }
 
 .profile-bio {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: var(--text-sub);
-    line-height: 1.5;
+}
+
+/* 링크 버튼 목록 스타일 */
+.link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     margin-bottom: 25px;
 }
 
-/* 버튼 스타일 */
-.contact-btn {
-    background-color: var(--primary-deep-green);
-    color: #ffffff;
-    border: none;
-    border-radius: 30px;
-    padding: 12px 30px;
-    font-size: 0.95rem;
+.link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--item-bg);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: var(--text-main);
     font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-    margin-bottom: 25px;
-    width: 100%;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
 }
 
-.contact-btn:hover {
-    background-color: var(--accent-green);
+.link-item:hover {
+    background-color: var(--item-hover-bg);
+    border-color: var(--accent-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(27, 77, 62, 0.08);
 }
 
-.contact-btn:active {
-    transform: scale(0.98);
+.link-icon {
+    font-size: 1.2rem;
+    color: var(--primary-deep-green);
+    width: 24px;
+    text-align: left;
 }
 
-/* SNS 아이콘 영역 */
+.link-text {
+    flex: 1;
+    text-align: left;
+    padding-left: 10px;
+}
+
+.link-arrow {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    transition: transform 0.2s ease;
+}
+
+.link-item:hover .link-arrow {
+    transform: translateX(3px);
+    color: var(--primary-deep-green);
+}
+
+/* 하단 SNS 아이콘 영역 */
 .social-links {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 15px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
 }
 
 .social-links a {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     background-color: var(--light-bg);
     color: var(--primary-deep-green);
     border-radius: 50%;
-    font-size: 1.1rem;
+    font-size: 1rem;
     text-decoration: none;
     transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
@@ -119,26 +151,17 @@ body {
 .social-links a:hover {
     background-color: var(--primary-deep-green);
     color: #ffffff;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
 
 /* 모바일 화면 반응형 미디어 쿼리 */
 @media (max-width: 480px) {
     .profile-card {
-        padding: 30px 20px;
-        max-width: 100%;
+        padding: 25px 15px;
     }
     
-    .profile-img-container {
-        width: 110px;
-        height: 110px;
-    }
-    
-    .profile-name {
-        font-size: 1.4rem;
-    }
-    
-    .profile-bio {
+    .link-item {
+        padding: 12px 15px;
         font-size: 0.9rem;
     }
 }

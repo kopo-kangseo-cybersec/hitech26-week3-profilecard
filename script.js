@@ -1,10 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const contactBtn = document.getElementById('contact-btn');
-
-    // '연락하기' 버튼 클릭 시 간단한 상호작용 기능 추가
-    contactBtn.addEventListener('click', () => {
-        alert('방문해주셔서 감사합니다! 문의 사항은 SNS를 통해 연락 주세요.');
+    // 링크 버튼 클릭 시 콘솔 기록 및 상호작용
+    const linkItems = document.querySelectorAll('.link-item');
+    
+    linkItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const linkName = item.querySelector('.link-text').textContent;
+            console.log(`링크 이동: ${linkName}`);
+        });
     });
 
-    console.log('반응형 개인 프로필 카드가 정상적으로 로드되었습니다.');
+    console.log('링크 프로필 카드가 정상적으로 로드되었습니다.');
 });
