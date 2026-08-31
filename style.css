@@ -1,4 +1,4 @@
-/* 기본 초기화 */
+/* 기본 리셋 */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,176 +6,188 @@
 }
 
 body {
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  min-height: 100vh;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  background-color: #f8fafc;
   display: flex;
   justify-content: center;
   align-items: center;
-  /* 원색 계열 배경 (밝은 노랑 & 블루 톤 배경) */
-  background: linear-gradient(135deg, #FFEB3B 0%, #2196F3 100%);
+  min-height: 100vh;
   padding: 20px;
 }
 
-/* 카드 용기 */
+/* 카드 컨테이너 */
 .card-container {
   width: 100%;
-  max-width: 360px;
+  max-width: 400px;
   background-color: #ffffff;
-  border-radius: 20px;
+  border-radius: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
   overflow: hidden;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card-container:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
-}
-
-/* 상단 파란색 배너 */
+/* 상단 배경 배너 */
 .card-banner {
-  height: 110px;
-  background-color: #0052CC; /* 원색 파란색 */
-  position: relative;
+  height: 120px;
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
 }
 
-/* 카드 본문 */
+/* 카드 내부 바디 */
 .card-body {
   padding: 0 24px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  position: relative;
 }
 
-/* 원형 프로필 아바타 (노란색 테두리) */
+/* 원형 프로필 이미지 프레임 */
 .profile-avatar {
   width: 110px;
   height: 110px;
-  margin: -55px auto 16px auto;
-  position: relative;
+  margin-top: -55px;
+  margin-bottom: 16px;
   border-radius: 50%;
-  border: 5px solid #FFD600; /* 원색 노란색 테두리 */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   overflow: hidden;
-  background-color: #fff;
+  background-color: #ffffff;
 }
 
 .profile-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
-/* 이름 & 소개 */
+/* 프로필 텍스트 */
 .profile-name {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #172B4D;
+  color: #0f172a;
   margin-bottom: 8px;
 }
 
 .profile-bio {
   font-size: 0.95rem;
-  color: #5E6C84;
+  color: #475569;
   line-height: 1.5;
   margin-bottom: 20px;
   word-break: keep-all;
 }
 
-/* SNS 아이콘 영역 */
+/* SNS 및 채용 플랫폼 아이콘 링크 */
 .social-links {
   display: flex;
-  justify-content: center;
   gap: 12px;
   margin-bottom: 24px;
 }
 
 .social-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 1.1rem;
   text-decoration: none;
-  font-size: 1.2rem;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .social-btn:hover {
-  transform: scale(1.1);
-}
-
-/* 원색 강조 포인트 */
-.social-btn.github {
-  background-color: #24292e;
+  background-color: #1e293b;
   color: #ffffff;
+  transform: translateY(-2px);
 }
 
-.social-btn.linkedin {
-  background-color: #0066FF; /* 파란색 */
-  color: #ffffff;
+/* 세로 직사각형 링크 버튼 목록 */
+.link-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 24px;
 }
 
-.social-btn.instagram {
-  background-color: #FF2D55; /* 원색 핑크/레드 계열 */
-  color: #ffffff;
+.link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
 }
 
-/* 액션 버튼 */
+.link-btn:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.link-category {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.divider {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+
+.link-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* 액션 버튼 (팔로우/좋아요) */
 .action-buttons {
   display: flex;
-  gap: 10px;
+  gap: 12px;
+  width: 100%;
 }
 
 .btn {
   flex: 1;
-  padding: 12px 0;
+  padding: 12px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: all 0.2s ease;
 }
 
-.btn:active {
-  transform: scale(0.97);
-}
-
-/* 버튼 원색 스타일 */
 .btn-blue {
-  background-color: #0052CC; /* 파란색 */
+  background-color: #2563eb;
   color: #ffffff;
 }
 
 .btn-blue:hover {
-  background-color: #003999;
+  background-color: #1d4ed8;
 }
 
 .btn-yellow {
-  background-color: #FFD600; /* 노란색 */
-  color: #172B4D;
+  background-color: #fef08a;
+  color: #854d0e;
 }
 
 .btn-yellow:hover {
-  background-color: #E6C200;
+  background-color: #fde047;
 }
 
-/* 반응형 처리 (모바일 기기 전용) */
-@media (max-width: 400px) {
-  .card-container {
-    max-width: 100%;
-  }
-
-  .card-body {
-    padding: 0 18px 20px 18px;
-  }
-
-  .profile-name {
-    font-size: 1.35rem;
-  }
-
-  .profile-bio {
-    font-size: 0.88rem;
-  }
+/* 팔로우 활성화 상태 토글용 클래스 */
+.btn-following {
+  background-color: #94a3b8;
+  color: #ffffff;
 }
