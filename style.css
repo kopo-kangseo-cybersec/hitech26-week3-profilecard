@@ -1,11 +1,27 @@
 :root {
-  --bg-color: #f2f7f4;
-  --card-bg: #ffffff;
-  --sage-green: #4a7c59;      /* 메인 톤다운 그린 */
-  --mint-light: #d8ebd9;      /* 배경 라이트그린 */
-  --accent-green: #3a6346;    /* 호버용 딥그린 */
-  --text-main: #233127;
-  --text-sub: #5a6b5e;
+  /* 화이트 카드와 자연스럽게 어우러지는 부드러운 라이트 톤 */
+  --bg-color: #e8ece9;        /* 전체 배경: 은은하고 밝은 샌드 세이지 톤 (어둡지 않게 완화) */
+  --card-bg: #ffffff;        /* 카드 배경: 화이트 */
+  --sage-green: #3b5249;      /* 메인: 차분하고 깊이감 있는 딥 그린 */
+  --mint-light: #f2f5f3;      /* 아이콘/태그 배경: 아주 연한 세이지 크림 */
+  --accent-green: #293a34;    /* 호버: 짙은 그린 */
+  --text-main: #1c2622;       /* 본문 텍스트: 딥 다크 그린/차콜 */
+  --text-sub: #586861;        /* 보조 텍스트 */
+  --border-color: #d8e0dc;    /* 경계선 */
+  --shadow-color: rgba(28, 38, 34, 0.08); /* 그림자도 훨씬 부드럽게 변경 */
+}
+
+[data-theme="dark"] {
+  /* 다크 모드 */
+  --bg-color: #1a2320;        /* 배경: 딥 다크 그린 */
+  --card-bg: #232e2a;        /* 카드 배경 */
+  --sage-green: #81a396;      /* 메인 포인트 그린 */
+  --mint-light: #2d3a35;      /* 아이콘/태그 배경 */
+  --accent-green: #688a7e;    /* 호버 */
+  --text-main: #f0f4f2;       /* 본문 텍스트 */
+  --text-sub: #9eb0a8;        /* 보조 텍스트 */
+  --border-color: #34443e;    /* 경계선 */
+  --shadow-color: rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -13,6 +29,7 @@
   margin: 0;
   padding: 0;
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 body {
@@ -25,27 +42,45 @@ body {
 }
 
 .card {
+  position: relative;
   background-color: var(--card-bg);
   width: 100%;
-  max-width: 350px;
+  max-width: 380px;
   padding: 32px 24px;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(74, 124, 89, 0.12);
+  box-shadow: 0 10px 30px var(--shadow-color);
   text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(74, 124, 89, 0.2);
-}
-
-.profile-img-container {
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 20px;
+/* 오른쪽 상단 다크모드 토글 버튼 */
+.theme-toggle-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  padding: 4px;
+  border: 1px solid var(--border-color);
+  background-color: var(--mint-light);
+  color: var(--sage-green);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.08);
+}
+
+/* 프로필 이미지 */
+.profile-img-container {
+  width: 105px;
+  height: 105px;
+  margin: 8px auto 16px;
+  border-radius: 50%;
+  padding: 3px;
   background: linear-gradient(135deg, var(--mint-light), var(--sage-green));
 }
 
@@ -53,25 +88,27 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 35%;
   border-radius: 50%;
-  border: 3px solid #ffffff;
+  border: 3px solid var(--card-bg);
 }
 
+/* 이름 및 직무 */
 .name {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   color: var(--text-main);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   font-weight: 700;
 }
 
-.bio {
-  font-size: 0.92rem;
-  color: var(--text-sub);
-  line-height: 1.5;
-  margin-bottom: 22px;
-  word-break: keep-all;
+.title {
+  font-size: 0.88rem;
+  color: var(--sage-green);
+  font-weight: 600;
+  margin-bottom: 18px;
 }
 
+/* 상단 소셜 아이콘 */
 .social-links {
   display: flex;
   justify-content: center;
@@ -90,18 +127,75 @@ body {
   color: var(--sage-green);
   font-size: 1.25rem;
   text-decoration: none;
-  transition: all 0.2s ease;
 }
 
 .social-links a:hover {
   background-color: var(--sage-green);
   color: #ffffff;
-  transform: scale(1.1);
+  transform: translateY(-3px);
 }
 
+/* 아이콘 밑 상세 개인 정보 영역 */
+.info-container {
+  text-align: left;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-section {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.info-heading {
+  font-size: 0.85rem;
+  color: var(--sage-green);
+  margin-bottom: 8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bio {
+  font-size: 0.88rem;
+  color: var(--text-sub);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.info-list {
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+.info-list strong {
+  color: var(--text-main);
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: var(--mint-light);
+  color: var(--sage-green);
+  font-weight: 600;
+}
+
+/* 버튼 */
 .btn {
   width: 100%;
-  padding: 13px;
+  padding: 12px;
   border: none;
   border-radius: 10px;
   background-color: var(--sage-green);
@@ -109,7 +203,6 @@ body {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
 }
 
 .btn:hover {
@@ -121,22 +214,24 @@ body {
   color: var(--text-main);
 }
 
-/* 모바일 전용 미디어 쿼리 */
+/* 모바일 지원 */
 @media (max-width: 480px) {
   .card {
     padding: 28px 20px;
   }
 
   .profile-img-container {
-    width: 105px;
-    height: 105px;
+    width: 90px;
+    height: 90px;
   }
 
   .name {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
   }
 
-  .bio {
-    font-size: 0.88rem;
+  .social-links a {
+    width: 40px;
+    height: 40px;
+    font-size: 1.15rem;
   }
 }
