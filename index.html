@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>개인 프로필 카드</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="profile-card">
+    <div class="card-header"></div>
+    <div class="profile-img-container">
+      <img src="https://via.placeholder.com/120" alt="프로필 사진" id="profile-img" class="profile-img">
+    </div>
+    <div class="profile-info">
+      <h2 class="name">홍길동</h2>
+      <p class="tagline">사용자 경험을 생각하는 프론트엔드 개발자</p>
+    </div>
+    <div class="social-links">
+      <a href="https://github.com" target="_blank" aria-label="GitHub" class="social-icon github">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" class="social-icon linkedin">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+      <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="social-icon instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+    </div>
+    <button id="follow-btn" class="follow-btn">팔로우</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

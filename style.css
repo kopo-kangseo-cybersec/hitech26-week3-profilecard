@@ -1,0 +1,165 @@
+/* 전체 리셋 및 기본 스타일 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f4f8;
+  padding: 20px;
+}
+
+/* 프로필 카드 컨테이너 */
+.profile-card {
+  width: 100%;
+  max-width: 350px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(59, 130, 246, 0.15);
+}
+
+/* 상단 배경 배너 (블루 그라데이션) */
+.card-header {
+  height: 100px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+/* 프로필 이미지 (원형 모서리 & 흰색 테두리) */
+.profile-img-container {
+  margin-top: -50px;
+  margin-bottom: 15px;
+}
+
+.profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  background-color: #e2e8f0;
+}
+
+/* 프로필 정보 */
+.profile-info {
+  padding: 0 20px;
+}
+
+.name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.tagline {
+  font-size: 0.95rem;
+  color: #64748b;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+/* SNS 아이콘 영역 */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.social-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #eff6ff;
+  color: #3b82f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.social-icon:hover {
+  background-color: #3b82f6;
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+/* 팔로우 버튼 */
+.follow-btn {
+  width: calc(100% - 40px);
+  margin: 0 20px 25px 20px;
+  padding: 12px 0;
+  border: none;
+  border-radius: 12px;
+  background-color: #3b82f6;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.follow-btn:hover {
+  background-color: #2563eb;
+}
+
+.follow-btn:active {
+  transform: scale(0.98);
+}
+
+.follow-btn.following {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+/* 반응형 미디어 쿼리 (모바일 환경 자동 조절) */
+@media (max-width: 480px) {
+  .profile-card {
+    max-width: 100%;
+  }
+
+  .card-header {
+    height: 85px;
+  }
+
+  .profile-img-container {
+    margin-top: -45px;
+  }
+
+  .profile-img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .name {
+    font-size: 1.25rem;
+  }
+
+  .tagline {
+    font-size: 0.88rem;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+  }
+}
