@@ -8,14 +8,19 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <div class="profile-card">
+  <div class="profile-card" id="profileCard">
+    <!-- 다크모드 / 라이트모드 토글 버튼 -->
+    <button class="theme-toggle" id="themeToggle" aria-label="테마 전환">
+      <i class="fas fa-moon"></i>
+    </button>
+
     <div class="card-header"></div>
     <div class="profile-img-container">
-      <img src="profile.jpg" alt="프로필 사진" id="profile-img" class="profile-img">
+      <img src="https://via.placeholder.com/120" alt="프로필 사진" id="profile-img" class="profile-img">
     </div>
     <div class="profile-info">
-      <h2 class="name">진유진</h2>
-      <p class="tagline">보안 솔루션을 구축하는 보안 엔지니어</p>
+      <h2 class="name">홍길동</h2>
+      <p class="tagline">사용자 경험을 생각하는 프론트엔드 개발자</p>
     </div>
     <div class="social-links">
       <a href="https://github.com" target="_blank" aria-label="GitHub" class="social-icon github">
@@ -29,7 +34,7 @@
       </a>
     </div>
 
-    <!-- 추가된 링크 버튼 목록 -->
+    <!-- 링크 버튼 목록 -->
     <div class="link-buttons">
       <a href="https://portfolio.com" target="_blank" class="link-btn">
         <i class="fas fa-briefcase"></i> 포트폴리오 보러가기
